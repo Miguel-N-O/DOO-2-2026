@@ -1,6 +1,6 @@
 package co.edu.uco.libreriauco.pruebas;
-
 import co.edu.uco.libreriauco.dominio.PaisDominio;
+import co.edu.uco.libreriauco.transversal.utilitarios.UtilUUID;
 
 public class PruebasBuilder {
 
@@ -11,8 +11,10 @@ public class PruebasBuilder {
 		PaisDominio dominioPaisConNombre = new PaisDominio.Builder().nombre("C").build();
 		PaisDominio dominioPaisCompleto = new PaisDominio.Builder()
 												.nombre("C")
-												.id(UtiLUUID.generar)
+												.id(UtilUUID.generar())
 												.build();
 	}
 	
 }
+
+

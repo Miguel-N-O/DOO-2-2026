@@ -4,7 +4,7 @@ public class UtilNumero {
 	
 	public static int CERO = 0;
 	
-	public UtilNumero() {
+	private UtilNumero() {
 	}
 	
 	public static <N extends Number> N obtenerValorDefecto(N valor, N valorDefecto){

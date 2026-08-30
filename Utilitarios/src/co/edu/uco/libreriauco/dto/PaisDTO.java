@@ -1,8 +1,8 @@
 package co.edu.uco.libreriauco.dto;
-
 import java.util.UUID;
-
+import co.edu.uco.libreriauco.transversal.utilitarios.UtilObjeto;
 import co.edu.uco.libreriauco.transversal.utilitarios.UtilTexto;
+import co.edu.uco.libreriauco.transversal.utilitarios.UtilUUID;
 
 public class PaisDTO {
 	
@@ -10,7 +10,7 @@ public class PaisDTO {
 	private String nombre;
 	
 	public PaisDTO() {
-	setId();
+	setId(null);
 	setNombre(UtilTexto.VACIO);
 	}
 
@@ -29,5 +29,7 @@ public class PaisDTO {
 	public void setNombre(String nombre) {
 		this.nombre = UtilTexto.getUtilTexto().quitarEspacioEnBlanco(nombre);
 	}
+	
+	
 		
 }

@@ -2,28 +2,51 @@ package co.edu.uco.libreriauco.dto;
 
 import java.util.UUID;
 
+import co.edu.uco.libreriauco.transversal.utilitarios.UtilObjeto;
+import co.edu.uco.libreriauco.transversal.utilitarios.UtilTexto;
+import co.edu.uco.libreriauco.transversal.utilitarios.UtilUUID;
+
 public class CiudadDTO {
 
-	private DepartamentoDTO DepartamentoDTO;
+	private DepartamentoDTO departamento;
 	private UUID id;
 	private String nombre;
-	public DepartamentoDTO getDepartamentoDTO() {
-		return DepartamentoDTO;
+	
+	
+	public CiudadDTO() {
+		setId(UtilUUID.obtenerUUIDDefecto());
+		setNombre(UtilTexto.VACIO);
+		setDepartamento(new DepartamentoDTO());
 	}
-	public void setDepartamentoDTO(DepartamentoDTO departamentoDTO) {
-		DepartamentoDTO = departamentoDTO;
-	}
+	
 	public UUID getId() {
 		return id;
 	}
+	
 	public void setId(UUID id) {
-		this.id = id;
+		this.id=  UtilUUID.obtenerValorDefecto(id);
 	}
+	
+	
 	public String getNombre() {
 		return nombre;
 	}
+	
+	
 	public void setNombre(String nombre) {
-		this.nombre = nombre;
+		this.nombre = UtilTexto.getUtilTexto().quitarEspacioEnBlanco(nombre);
+	}
+
+
+
+	public DepartamentoDTO getDepartamento() {
+		return departamento;
+	}
+
+
+
+	public void setDepartamento(DepartamentoDTO departamento) {
+		this.departamento = UtilObjeto.obtenerValorDefectoSiValorOriginalEsNulo(departamento,new DepartamentoDTO() );
 	}
 	
 }
